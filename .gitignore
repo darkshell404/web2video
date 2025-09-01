@@ -2,4 +2,4 @@ echo node_modules/ > .gitignore
 echo dist/ >> .gitignore
 echo temp/ >> .gitignore
 echo *.exe >> .gitignore
-echo *.log >> .gitignore
+echo *.log >> .gitignoreffmpeg/ 
