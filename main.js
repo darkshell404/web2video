@@ -1,10 +1,15 @@
+// main.js
 const { app, BrowserWindow, ipcMain, dialog } = require("electron");
 const path = require("path");
 const fs = require("fs");
+const os = require("os");
 const puppeteer = require("puppeteer");
 const ffmpeg = require("fluent-ffmpeg");
 
 let mainWindow;
+
+// Percorso FFmpeg incluso nel build
+const ffmpegPath = path.join(__dirname, "..", "ffmpeg", "ffmpeg.exe");
 
 app.on("ready", () => {
   mainWindow = new BrowserWindow({
@@ -22,16 +27,14 @@ app.on("ready", () => {
 
 ipcMain.handle("export-video", async (event, { code, duration, fps }) => {
   try {
-    const tempHtml = path.join(__dirname, "temp.html");
-
+    // Usa la temp directory utente (scrivibile anche dopo installazione)
+    const tempHtml = path.join(os.tmpdir(), "web2video_temp.html");
     const htmlContent = `
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<style>
-  body { margin: 0; padding: 0; overflow: hidden; }
-</style>
+<style>body{margin:0;padding:0;overflow:hidden}</style>
 </head>
 <body>
 ${code}
@@ -40,14 +43,15 @@ ${code}
 `;
     fs.writeFileSync(tempHtml, htmlContent, "utf8");
 
-    const framesDir = path.join(__dirname, "frames");
+    // Cartella fotogrammi in temp
+    const framesDir = path.join(os.tmpdir(), "web2video_frames");
     if (fs.existsSync(framesDir)) fs.rmSync(framesDir, { recursive: true, force: true });
     fs.mkdirSync(framesDir, { recursive: true });
 
     const totalFrames = duration * fps;
 
     const browser = await puppeteer.launch({
-      headless: "new",
+      headless: true,
       defaultViewport: { width: 1280, height: 720 }
     });
     const page = await browser.newPage();
@@ -72,7 +76,6 @@ ${code}
     });
     if (!savePath) return null;
 
-    const ffmpegPath = path.join(__dirname, "..", "ffmpeg", "ffmpeg.exe");
     ffmpeg.setFfmpegPath(ffmpegPath);
 
     return new Promise((resolve, reject) => {
