@@ -1,0 +1,48 @@
+{
+  "name": "web2video",
+  "version": "1.0.0",
+  "description": "Open-source HTML/CSS/JS to video converter by darkshell404",
+  "main": "main.js",
+  "author": "darkshell404",
+  "license": "MIT",
+  "homepage": "https://github.com/darkshell404/web2video",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never"
+  },
+  "devDependencies": {
+    "electron": "^32.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "puppeteer": "^23.11.1",
+    "fluent-ffmpeg": "^2.1.3"
+  },
+  "build": {
+    "appId": "com.darkshell404.web2video",
+    "productName": "Web2Video",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!ffmpeg-src/*"
+    ],
+    "extraResources": [
+      {
+        "from": "ffmpeg/ffmpeg.exe",
+        "to": "ffmpeg/ffmpeg.exe"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "license": "LICENSE"
+    }
+  }
+}

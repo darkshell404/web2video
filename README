@@ -1,0 +1,50 @@
+# Web2Video  
+**HTML + CSS + JS → MP4 in one click**  
+© 2024 **darkshell404** – MIT License  
+**Open-source & 100 % offline**
+
+---
+
+## 📌 Cos'è Web2Video?
+Web2Video è un’applicazione desktop **gratuita e open-source** per Windows che trasforma qualsiasi snippet **HTML, CSS e JavaScript** in un video MP4, fotogramma per fotogramma.  
+Non serve internet dopo l’installazione: **tutto è incluso nel setup**.
+
+---
+
+## ✨ Funzionalità principali
+- Interfaccia grafica intuitiva (Electron)
+- Imposta **durata** e **FPS** desiderati
+- Progresso in tempo reale durante l’esportazione
+- FFmpeg **già incluso** – **nessun download** richiesto
+- **100 % offline**: funziona senza connessione
+- **Open-source** sotto licenza MIT
+
+---
+
+## 🚀 Installazione (per gli utenti finali)
+1. **Scarica il file** `Web2Video Setup 1.0.0.exe` dal rilascio GitHub o da altro link fornito.
+2. **Doppio-clicca** sul file `.exe` → si aprirà l’installer NSIS.
+3. **Scegli la cartella** di installazione (o lascia quella predefinita).
+4. Clicca **Installa** – l’installer copierà:
+   - l’eseguibile dell’applicazione
+   - FFmpeg (già incluso)
+   - tutti i file di supporto
+5. Al termine clicca **Fine** – Web2Video sarà disponibile nel **menu Start** e sul **desktop**.
+6. **Disconnetti internet se vuoi**: il programma **funziona comunque**.
+
+---
+
+## 🧑‍💻 Sviluppo (per chi vuole contribuire)
+### Prerequisiti
+- Windows 10/11
+- Node.js ≥ 18
+
+### Clona & avvia in locale
+```bash
+git clone https://github.com/darkshell404/web2video.git
+cd web2video
+npm install
+npm start
+
+❤️ Ringraziamenti
+Grazie per aver scelto Web2Video! Se ti è utile, lascia una ⭐ su GitHub o condividilo con chi potrebbe servirlo.
